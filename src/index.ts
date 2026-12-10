@@ -1,0 +1,11 @@
+export const VERSION = "0.1.0";
+export { audit, normaliseUrl, type AuditOptions, type AuditReport } from "./crawl.js";
+export { scoreAudit, grade, type Score, type Category, type Check, type Fix } from "./score.js";
+export { analyzeHtml, type PageAnalysis } from "./page.js";
+export { parseRobots, isAllowed, checkAiBots, suggestRobots, AI_BOTS, type Robots, type BotAccess } from "./robots.js";
+export { parseLlmsTxt, generateLlmsTxt, linksIn, type LlmsTxtCheck, type PageSummary } from "./llmstxt.js";
+export { parseSitemap } from "./sitemap.js";
+export { checkJsonLd, type SchemaCheck } from "./schema.js";
+export { fetchText, DEFAULT_UA } from "./fetcher.js";
+export { render, FORMATS, type Format } from "./report/index.js";
+export type { AuditData, PageResult } from "./types.js";

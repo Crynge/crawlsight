@@ -1,0 +1,23 @@
+# .github/workflows/ai-search-readiness.yml
+name: AI search readiness
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Crynge/crawlsight@main
+        id: crawlsight
+        with:
+          url: https://example.com
+          max-pages: 50
+          fail-under: 70
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crawlsight-report
+          path: crawlsight-report.html

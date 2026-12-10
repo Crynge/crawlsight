@@ -1,0 +1,56 @@
+name: Crawlsight
+description: Audit a website's readiness for AI search and fail the build when the score drops below a threshold.
+branding:
+  icon: search
+  color: purple
+inputs:
+  url:
+    description: Site to audit
+    required: true
+  max-pages:
+    description: Pages to crawl
+    default: "25"
+  fail-under:
+    description: Fail when the score is below this number (0 turns it off)
+    default: "0"
+  report:
+    description: Where to write the HTML report
+    default: crawlsight-report.html
+outputs:
+  score:
+    description: Score out of 100
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: Letter grade
+    value: ${{ steps.audit.outputs.grade }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Build Crawlsight
+      shell: bash
+      run: cd "$GITHUB_ACTION_PATH" && npm ci --ignore-scripts --no-audit --no-fund && npm run build
+    - name: Audit
+      id: audit
+      shell: bash
+      env:
+        CS_URL: ${{ inputs.url }}
+        CS_MAX: ${{ inputs.max-pages }}
+        CS_FAIL: ${{ inputs.fail-under }}
+        CS_REPORT: ${{ inputs.report }}
+      run: |
+        cli="$GITHUB_ACTION_PATH/dist/cli.js"
+        node "$cli" audit "$CS_URL" --max-pages "$CS_MAX" --format json --quiet > crawlsight.json
+        node "$cli" audit "$CS_URL" --max-pages "$CS_MAX" --format markdown --quiet >> "$GITHUB_STEP_SUMMARY"
+        node "$cli" audit "$CS_URL" --max-pages "$CS_MAX" --format html --out "$CS_REPORT" --quiet > /dev/null
+        score=$(node -e 'console.log(require("./crawlsight.json").score.total)')
+        grade=$(node -e 'console.log(require("./crawlsight.json").score.grade)')
+        echo "score=$score" >> "$GITHUB_OUTPUT"
+        echo "grade=$grade" >> "$GITHUB_OUTPUT"
+        echo "Crawlsight score: $score/100 ($grade)"
+        if [ "$CS_FAIL" -gt 0 ] && [ "$score" -lt "$CS_FAIL" ]; then
+          echo "::error::Crawlsight score $score is below $CS_FAIL"
+          exit 1
+        fi

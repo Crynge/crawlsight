@@ -1,0 +1,56 @@
+{
+  "name": "crawlsight",
+  "version": "0.1.0",
+  "description": "Audit how ready a website is for AI search: AI crawler access, llms.txt, structured data, answer-ready content and a prioritised fix list.",
+  "type": "module",
+  "bin": {
+    "crawlsight": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "seo",
+    "aeo",
+    "geo",
+    "ai-search",
+    "llms.txt",
+    "robots.txt",
+    "gptbot",
+    "claudebot",
+    "structured-data",
+    "schema.org",
+    "audit",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Crynge/crawlsight.git"
+  },
+  "homepage": "https://github.com/Crynge/crawlsight#readme",
+  "bugs": {
+    "url": "https://github.com/Crynge/crawlsight/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "node-html-parser": "^7.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
