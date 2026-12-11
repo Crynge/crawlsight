@@ -42,6 +42,17 @@ Sitemap: https://ex.com/sitemap.xml`);
     expect(isAllowed(parseRobots("User-agent: *\nDisallow:\n"), "x", "/a").allowed).toBe(true);
   });
 
+  it("explains the limits of the training preset without changing existing rules", () => {
+    const text = suggestRobots(true);
+    expect(text).toMatch(/^# .*Google-Extended also controls Gemini grounding/m);
+    expect(text).toMatch(/^# .*Amazonbot is still allowed by this preset/m);
+    const parsed = parseRobots(text);
+    expect(isAllowed(parsed, "Googlebot", "/").allowed).toBe(true);
+    expect(isAllowed(parsed, "Google-Extended", "/").allowed).toBe(false);
+    expect(isAllowed(parsed, "Amazonbot", "/").allowed).toBe(true);
+    expect(suggestRobots(false)).not.toContain("still allowed by this preset");
+  });
+
   it("suggests a block that never blocks search bots", () => {
     const text = suggestRobots(true);
     const parsed = parseRobots(text);

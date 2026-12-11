@@ -14,7 +14,9 @@ User-agent: DuckAssistBot
 User-agent: Amazonbot
 Allow: /
 
-# Opt out of model training
+# Restrict the listed training-related controls
+# Google-Extended also controls Gemini grounding.
+# Amazonbot is still allowed by this preset and may be used for AI training.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended

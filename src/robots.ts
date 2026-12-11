@@ -116,7 +116,9 @@ export function suggestRobots(blockTraining: boolean): string {
   for (const b of AI_BOTS.filter((x) => x.purpose !== "training")) lines.push(`User-agent: ${b.token}`);
   lines.push("Allow: /", "");
   if (blockTraining) {
-    lines.push("# Opt out of model training");
+    lines.push("# Restrict the listed training-related controls");
+    lines.push("# Google-Extended also controls Gemini grounding.");
+    lines.push("# Amazonbot is still allowed by this preset and may be used for AI training.");
     for (const b of AI_BOTS.filter((x) => x.purpose === "training")) lines.push(`User-agent: ${b.token}`);
     lines.push("Disallow: /", "");
   }
