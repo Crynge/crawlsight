@@ -99,8 +99,10 @@ It crawls up to 50 pages, groups them into sections (Docs, Product, Guides, Blog
 
 ```bash
 crawlsight robots-snippet                    # allow AI search and assistants
-crawlsight robots-snippet --block-training   # same, and opt out of model training
+crawlsight robots-snippet --block-training   # restrict the listed training-related controls
 ```
+
+This preset is not a blanket opt-out. [Google-Extended](https://developers.google.com/crawling/docs/google-extended) also controls grounding in some Gemini products. [Amazonbot](https://developer.amazon.com/docs/amazonbot/amazonbot) remains allowed in this snippet and can be used for AI training; Amazon documents a separate search crawler.
 
 See [examples/robots.txt](examples/robots.txt) for a full file.
 

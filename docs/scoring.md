@@ -14,7 +14,7 @@ The score is a guide to how easily AI search engines can **reach, read and quote
 | Content in the HTML | 5 | the page has real text without running JavaScript (most AI crawlers do not render) |
 | XML sitemap | 3 | a sitemap is listed in robots.txt or found at `/sitemap.xml` |
 
-Training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot and others) are **not** scored. Blocking training while allowing search is a legitimate choice, and the report lists them separately.
+Entries in the training category (GPTBot, ClaudeBot, Google-Extended, CCBot and others) are **not** scored. Google-Extended is a usage-control token, not a separate HTTP crawler. Blocking training while allowing search is a legitimate choice, and the report lists them separately.
 
 ## Structure (20)
 
