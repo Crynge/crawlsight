@@ -31,6 +31,27 @@ Sitemap: https://ex.com/sitemap.xml`);
     expect(isAllowed(robots, "GPTBot/1.2", "/anything").allowed).toBe(false);
   });
 
+  it("merges the longest matching token, even when a shorter one is listed first", () => {
+    const grouped = parseRobots(`User-agent: Applebot
+User-agent: Applebot-Extended
+Disallow: /shared
+
+User-agent: Applebot
+Disallow: /search-only
+
+User-agent: Applebot-Extended
+Disallow: /training-only
+
+User-agent: *
+Disallow: /fallback`);
+    expect(isAllowed(grouped, "APPLEBOT-EXTENDED/1.0", "/training-only")).toMatchObject({ allowed: false, group: "applebot-extended" });
+    expect(isAllowed(grouped, "Applebot-Extended", "/search-only")).toMatchObject({ allowed: true, group: "applebot-extended" });
+    expect(isAllowed(grouped, "Applebot-Extended", "/shared").allowed).toBe(false);
+    expect(isAllowed(grouped, "Applebot", "/search-only").allowed).toBe(false);
+    expect(isAllowed(grouped, "Applebot", "/training-only").allowed).toBe(true);
+    expect(isAllowed(grouped, "OtherBot", "/fallback").allowed).toBe(false);
+  });
+
   it("checks each AI bot against its own group", () => {
     const access = checkAiBots(robots);
     expect(access.find((b) => b.token === "GPTBot")!.allowed).toBe(false);

@@ -72,15 +72,14 @@ function ruleRegex(path: string): RegExp {
 /** The group that applies to a user agent: the longest matching agent token, else `*`. */
 export function groupFor(robots: Robots, userAgent: string): RobotsGroup | null {
   const ua = userAgent.toLowerCase();
-  let best: { g: RobotsGroup; len: number } | null = null;
+  let token: string | null = null;
   for (const g of robots.groups) {
     for (const a of g.agents) {
-      if (a !== "*" && ua.includes(a) && (!best || a.length > best.len)) best = { g, len: a.length };
+      if (a !== "*" && ua.includes(a) && (token === null || a.length > token.length)) token = a;
     }
   }
-  if (best) {
+  if (token !== null) {
     // Merge every group naming the same agent, as RFC 9309 asks.
-    const token = best.g.agents.find((a) => ua.includes(a))!;
     const rules = robots.groups.filter((g) => g.agents.includes(token)).flatMap((g) => g.rules);
     return { agents: [token], rules };
   }
